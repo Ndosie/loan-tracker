@@ -60,8 +60,12 @@ export const getLoans = async () => {
     .from("loans")
     .select("*, customers(*)");
 
+  const sortedData = [...(data ?? [])].sort((a, b) =>
+    a.customers.name.localeCompare(b.customers.name),
+  );
+
   if (error) throw error;
-  return data;
+  return sortedData;
 };
 
 export const getLoanById = async (id) => {
