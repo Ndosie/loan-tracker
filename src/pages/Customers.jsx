@@ -1,6 +1,8 @@
 import { useAuth } from "../context/AuthContext";
 import { deleteCustomer, getCustomers } from "../services/customer.service";
 import { Form, Link, useLoaderData, redirect } from "react-router-dom";
+import { Search } from "lucide-react";
+import { useState } from "react";
 
 export async function loader() {
   const customers = await getCustomers();
@@ -17,11 +19,30 @@ export async function action({ request }) {
 export default function Customers() {
   const { customers } = useLoaderData();
   const { user } = useAuth();
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredCustomers = customers.filter((customer) =>
+    customer.name.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="relative flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <h2 className="text-2xl font-bold">Customers</h2>
+        <div className="relative w-full max-w-md">
+          <input
+            type="search"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Search customers..."
+            className="w-full rounded-lg  bg-white border border-gray-200 py-2 pl-10 pr-4 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none"
+          />
+
+          <Search
+            size={18}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+          />
+        </div>
 
         <Link to="new" className="btn btn-primary w-full sm:w-auto text-center">
           + Add Customer
@@ -44,7 +65,7 @@ export default function Customers() {
             </thead>
 
             <tbody>
-              {customers.map((c) => (
+              {filteredCustomers.map((c) => (
                 <tr key={c.id} className="border-b hover:bg-gray-50">
                   <td className="p-3">{c.name}</td>
                   <td className="p-3">{c.nida}</td>
