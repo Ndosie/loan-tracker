@@ -21,8 +21,10 @@ export default function Customers() {
   const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
 
-  const filteredCustomers = customers.filter((customer) =>
-    customer.name.toLowerCase().includes(searchTerm.toLowerCase()),
+  const filteredCustomers = customers.filter(
+    (customer) =>
+      customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      customer.phone.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   return (
@@ -34,7 +36,7 @@ export default function Customers() {
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search customers..."
+            placeholder="Search customers by name or phone"
             className="w-full rounded-lg  bg-white border border-gray-200 py-2 pl-10 pr-4 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none"
           />
 
