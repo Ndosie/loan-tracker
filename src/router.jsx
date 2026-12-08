@@ -32,28 +32,30 @@ import EditLoan, {
 } from "./pages/EditLoan";
 
 import OverdueLoans, { loader as overdueLoader } from "./pages/OverdueLoans";
-
 import ErrorPage from "./pages/ErrorPage";
 import WeeklyPayments, { loader as weeklyLoader } from "./pages/WeeklyPayments";
+import PublicRoute from "./components/PublicRoute";
 
 const router = createBrowserRouter([
   {
-    path: "/login",
-    element: <Login />,
-  },
-  {
-    path: "/",
-    element: (
-      <ProtectedRoute>
-        <Layout />
-      </ProtectedRoute>
-    ),
+    element: <PublicRoute />,
     errorElement: <ErrorPage />,
     children: [
       {
-        errorElement: <ErrorPage />,
+        path: "/login",
+        element: <Login />,
+      },
+    ],
+  },
+  {
+    element: <ProtectedRoute />,
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        element: <Layout />,
         children: [
           {
+            path: "/",
             index: true,
             element: <Dashboard />,
             loader: dashboardLoader,

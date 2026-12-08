@@ -15,10 +15,8 @@ export async function action({ request }) {
 }
 
 export default function Users() {
-  const { profile, loading } = useAuth();
+  const { profile } = useAuth();
   const { users } = useLoaderData();
-
-  if (loading) return <p>Loading...</p>;
 
   if (profile?.role !== "admin")
     return <p>You are not authorized to access this page.</p>;

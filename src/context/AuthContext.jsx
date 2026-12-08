@@ -1,9 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { supabase } from "../services/supabaseClient";
 import { getUserById } from "../services/profile.service";
-import {
-  getNotificationsByUserId,
-} from "../services/notification.service";
+import { getNotificationsByUserId } from "../services/notification.service";
 
 const AuthContext = createContext();
 

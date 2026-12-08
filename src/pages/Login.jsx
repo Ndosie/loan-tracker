@@ -6,6 +6,7 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  const isSubmitting = navigation.state === "submitting";
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -47,7 +48,11 @@ export default function Login() {
             onChange={(e) => setPassword(e.target.value)}
           />
 
-          <button className="btn btn-primary w-full" type="submit">
+          <button
+            className="btn btn-primary w-full"
+            type="submit"
+            disabled={isSubmitting}
+          >
             Login
           </button>
         </form>

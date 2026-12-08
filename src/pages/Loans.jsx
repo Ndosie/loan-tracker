@@ -60,6 +60,7 @@ export default function Loans() {
             <thead>
               <tr className="text-left border-b">
                 <th className="p-3">Customer</th>
+                <th className="p-3">Phone</th>
                 <th className="p-3">Amount</th>
                 <th className="p-3">Upfront</th>
                 <th className="p-3">Installment</th>
@@ -74,6 +75,7 @@ export default function Loans() {
               {filteredLoans.map((l) => (
                 <tr key={l.id} className="border-b hover:bg-gray-50">
                   <td className="p-3">{l.customers?.name}</td>
+                  <td className="p-3">{l.customers?.phone}</td>
                   <td className="p-3">{l.amount.toLocaleString()}</td>
                   <td className="p-3">{l.upfront_amount.toLocaleString()}</td>
                   <td className="p-3">
